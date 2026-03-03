@@ -1,40 +1,35 @@
-'use client';
-import { useState } from "react"
+"use client"
+import { type ChangeEventHandler, useState } from 'react'
 
+const IndexPage = () => {
+  const [todo, setTodo] = useState('')
+  const [todos, setTodos] = useState([
+    { id: 1, content: 'Todo#1' },
+    { id: 2, content: 'Todo#2' },
+    { id: 3, content: 'Todo#3' },
+  ])
 
-const Page = () => {
-  const [count, setCount] = useState(0);
-
-  const addNumber = () =>{
-    setCount(count+1);
+  const handleTodoFormChanged: ChangeEventHandler<HTMLInputElement> = (event) => {
+    setTodo(event.target.value)
   }
 
-  const addNumber1 = () =>{
-    setCount(count-1);
+  const addTodo = () => {
+    setTodos([{ id: todos.length + 1, content: todo}, ...todos])
+    setTodo('')
   }
 
   return (
-    <div className="flex flex-col items-center gap-6 p-10">
-      <label className="bg-blue-300 border-2 p-3 text-3xl font-bold rounded-2xl text-center w-32">
-        {count}
-      </label>
+    <>
+      
+      <input type="text" onChange={handleTodoFormChanged} value={todo} />
+      <button onClick={addTodo}>Add Todo</button>
+      <ul>
+        {
+          todos.map(todo => <li key={todo.id}>{todo.content}</li>)
+        }
+      </ul>
+    </>
+  )
+}
 
-      <div className="flex gap-4">
-        <button
-          onClick={addNumber}
-          className="bg-blue-300 border-2 p-3 text-3xl font-bold rounded-2xl w-20"
-        >
-          +
-        </button>
-
-        <button
-          onClick={addNumber1}
-          className="bg-blue-300 border-2 p-3 text-3xl font-bold rounded-2xl w-20"
-        >
-          -
-          </button>
-        </div>
-    </div>
-  );
-};
-export default Page;
+export default IndexPage
